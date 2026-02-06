@@ -1,0 +1,184 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Layout */
+body {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #0f2027,
+    #203a43,
+    #2c5364
+  );
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  padding: 25px;
+  color: white;
+
+  background: linear-gradient(
+    180deg,
+    #1e3c72,
+    #2a5298
+  );
+
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar h2 {
+  margin-bottom: 30px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.sidebar a {
+  display: block;
+  text-decoration: none;
+  color: white;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border-radius: 30px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.sidebar a:hover {
+  background: linear-gradient(135deg, #16305c, #1e3c72);
+  box-shadow: 0 6px 15px rgba(30, 60, 114, 0.6);
+  transform: translateX(5px);
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 35px;
+}
+
+/* Page Heading */
+.main-content h1 {
+  margin-bottom: 25px;
+  font-size: 28px;
+  font-weight: 700;
+
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Cards */
+.cards {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(235, 240, 255, 0.92)
+  );
+  padding: 25px;
+  width: 220px;
+  border-radius: 18px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 55px rgba(0,0,0,0.35);
+}
+
+.card h3 {
+  font-size: 15px;
+  color: #555;
+}
+
+.card p {
+  font-size: 28px;
+  margin-top: 12px;
+  font-weight: 700;
+
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 14px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+table th,
+table td {
+  padding: 14px;
+  text-align: center;
+  font-size: 14px;
+}
+
+table th {
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  color: white;
+  font-weight: 600;
+}
+
+table td {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+table tr:hover td {
+  background: #f1f6ff;
+}
+
+/* Buttons */
+button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+/* Approve Button */
+.approve {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: white;
+}
+
+.approve:hover {
+  box-shadow: 0 6px 18px rgba(40, 167, 69, 0.6);
+  transform: scale(1.05);
+}
+
+/* Reject Button */
+.reject {
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  color: white;
+}
+
+.reject:hover {
+  box-shadow: 0 6px 18px rgba(220, 53, 69, 0.6);
+  transform: scale(1.05);
+}

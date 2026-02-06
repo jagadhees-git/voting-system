@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - Blockchain Voting System</title>
+  <link rel="stylesheet" href="css/admin-dashboard.css">
+  <script src="js/admin-dashboard.js"></script>
+
+</head>
+<body>
+
+  <!-- Sidebar -->
+<div class="sidebar">
+  <h2>Admin Panel</h2>
+  <a href="admin-dashboard.html">Dashboard</a>
+  <!-- <a href="#">Manage Users</a> -->
+  <a href="candidate-management.html">Manage Candidates</a>
+  <a href="#">Start Election</a>
+  <a href="voting.html">Voting Page</a>   
+  <a href="result.html">View Results</a>
+  <a href="login.html">Logout</a>
+</div>
+
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h1>Welcome, Admin</h1>
+
+    <!-- Cards -->
+    <div class="cards">
+      <div class="card">
+        <h3>Total Voters</h3>
+        <p>120</p>
+      </div>
+      <div class="card">
+        <h3>Total Candidates</h3>
+        <p>6</p>
+      </div>
+      <div class="card">
+        <h3>voted Candidates</h3>
+        <p>0</p>
+      </div>
+    </div>
+
+    <!-- User Approval Table -->
+    <h2>Pending User Approvals</h2>
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Action</th>
+      </tr>
+      <tr>
+        <td>John Doe</td>
+        <td>CS101</td>
+        <td>
+          <button class="approve">Approve</button>
+          <button class="reject">Reject</button>
+        </td>
+      </tr>
+      <tr>
+        <td>Jane Smith</td>
+        <td>CS102</td>
+        <td>
+          <button class="approve">Approve</button>
+          <button class="reject">Reject</button>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+</body>
+</html>

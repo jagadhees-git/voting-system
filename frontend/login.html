@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blockchain Voting System - Login</title>
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+  <div class="login-container">
+    <h1>Blockchain Voting System</h1>
+
+    <!-- Role Selection -->
+    <div class="input-group">
+      <label>User Role</label>
+      <select id="role">
+        <option value="">Select Role</option>
+        <option value="admin">Admin</option>
+        <option value="voter">Voter</option>
+      </select>
+    </div>
+
+    <!-- Username / Email -->
+    <div class="input-group">
+      <label>Email / Username</label>
+      <input type="text" id="username" placeholder="Enter email or username">
+    </div>
+
+    <!-- Password -->
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter password">
+    </div>
+
+    <!-- Login Button -->
+    <button onclick="login()">Login</button>
+
+    <!-- Links -->
+    <div class="links">
+      <a href="register.html">New Voter? Register</a>
+      <a href="#">Forgot Password?</a>
+    </div>
+
+    <!-- Message Area -->
+    <p id="message"></p>
+  </div>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

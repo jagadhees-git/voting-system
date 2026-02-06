@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Voting Page</title>
+  <link rel="stylesheet" href="css/voting.css">
+  <script src="js/voter.js" defer></script>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Online Voting System</h1>
+    <h2>Select Your Candidate</h2>
+
+    <form id="voteForm">
+      <div class="candidate">
+        <input type="radio" name="vote" value="Candidate A">
+        <label>Candidate A (Party X)</label>
+      </div>
+
+      <div class="candidate">
+        <input type="radio" name="vote" value="Candidate B">
+        <label>Candidate B (Party Y)</label>
+      </div>
+
+      <div class="candidate">
+        <input type="radio" name="vote" value="Candidate C">
+        <label>Candidate C (Party Z)</label>
+      </div>
+
+      <button type="button" onclick="submitVote()">Submit Vote</button>
+    </form>
+
+    <p id="message"></p>
+  </div>
+
+</body>
+</html>

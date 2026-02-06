@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Candidate Management</title>
+  <link rel="stylesheet" href="css/candidate-management.css">
+  <script src="js/candidate-management.js" defer></script>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a href="admin-dashboard.html">Dashboard</a>
+    <a href="candidate-management.html" class="active">Manage Candidates</a>
+    <a href="login.html">Logout</a>
+    </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h1>Candidate Management</h1>
+
+    <!-- Add Candidate Form -->
+    <div class="form-container">
+      <h2>Add Candidate</h2>
+
+      <input type="text" id="candidateName" placeholder="Candidate Name">
+      <input type="text" id="partyName" placeholder="Party Name">
+      <button onclick="addCandidate()">Add Candidate</button>
+
+      <p id="message"></p>
+    </div>
+
+    <!-- Candidate List -->
+    <h2>Candidate List</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Candidate Name</th>
+          <th>Party</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="candidateTable"></tbody>
+    </table>
+  </div>
+
+</body>
+</html>
