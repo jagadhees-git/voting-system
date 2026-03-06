@@ -1,3 +1,6 @@
+const { addVoteBlock, getBlockchain } = require('./blockchain');
+
+
 const express = require('express');
 
 const sqlite3 = require('sqlite3').verbose();
@@ -279,10 +282,11 @@ app.get('/api/candidates', (req, res) => {
 // });
 
 // });
+// ================= VOTING API =================
 app.post('/api/vote', (req, res) => {
     const { candidateName, userId } = req.body;
-    // console.log(userId);
 
+    // 1️⃣ Validate voter
     db.get(
         `SELECT status, hasVoted FROM users WHERE id = ?`,
         [userId],
@@ -294,7 +298,7 @@ app.post('/api/vote', (req, res) => {
                     message: "Server error"
                 });
             }
-            console.log(row);
+
             if (!row) {
                 return res.status(401).json({
                     success: false,
@@ -316,7 +320,7 @@ app.post('/api/vote', (req, res) => {
                 });
             }
 
-            // CAST VOTE
+            // 2️⃣ Update candidate vote count
             db.run(
                 `UPDATE candidates SET votes = votes + 1 WHERE name = ?`,
                 [candidateName],
@@ -329,7 +333,7 @@ app.post('/api/vote', (req, res) => {
                         });
                     }
 
-                    // MARK USER AS VOTED
+                    // 3️⃣ Mark user as voted
                     db.run(
                         `UPDATE users SET hasVoted = 1 WHERE id = ?`,
                         [userId],
@@ -342,6 +346,11 @@ app.post('/api/vote', (req, res) => {
                                 });
                             }
 
+                            // 4️⃣ BLOCKCHAIN INTEGRATION (NEW)
+                            const block = addVoteBlock(userId, candidateName);
+                            console.log("🧱 Vote added to blockchain:", block);
+
+                            // 5️⃣ Final response (ONLY ONCE)
                             return res.json({
                                 success: true,
                                 message: "Vote cast successfully!"
@@ -387,6 +396,11 @@ app.get('/api/admin/stats', (req, res) => {
 // Start Server
 
 const PORT = 3000;
+// 🔹 BLOCKCHAIN API (READ-ONLY)
+app.get('/api/blockchain', (req, res) => {
+    res.json(getBlockchain());
+});
+
 
 app.listen(PORT, () => {
 

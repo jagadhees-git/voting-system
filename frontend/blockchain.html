@@ -1,0 +1,58 @@
+<script>
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if (!user || user.role !== "admin") {
+    alert("Access denied. Admin only.");
+    window.location.href = "login.html";
+  }
+</script>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Blockchain Votes</title>
+  <style>
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 8px; }
+    th { background: #f4f4f4; }
+  </style>
+</head>
+<body>
+
+<h2>🧱 Blockchain Vote Records</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Block</th>
+      <th>User ID</th>
+      <th>Candidate</th>
+      <th>Time</th>
+      <th>Prev Hash</th>
+      <th>Hash</th>
+    </tr>
+  </thead>
+  <tbody id="data"></tbody>
+</table>
+
+<script>
+fetch('/api/blockchain')
+  .then(res => res.json())
+  .then(blocks => {
+    const tbody = document.getElementById('data');
+    blocks.forEach(b => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${b.index}</td>
+          <td>${b.userId}</td>
+          <td>${b.candidateName}</td>
+          <td>${b.timestamp}</td>
+          <td>${b.prevHash.substring(0,15)}...</td>
+          <td>${b.hash.substring(0,15)}...</td>
+        </tr>
+      `;
+    });
+  });
+</script>
+<script src="js/blockchain.js"></script>
+</body>
+</html>
